@@ -13,10 +13,148 @@ h1{font-size:clamp(94px,10.5vw,154px);letter-spacing:-.038em;line-height:.82;mar
 #strip b{font:14px monospace;margin-right:9px}.viewer{background:#1c1c1a;color:#faf5e9;padding:4%;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.viewer p{margin:14px 0;color:#e2e0d9}h3{font-size:clamp(38px,4vw,60px);margin-top:16px}.accent{color:#ffca45}.screen{background:#0e0f0e;padding:24px;min-width:0;border:1px solid #55554a}.screen svg{display:block;width:100%}.screen button{border:1px solid #f8c24d;color:#f8c24d;padding:9px 12px;font-size:14px}.screen small{color:#bcbcb4;margin:12px 0}.steps{margin-top:14px}.steps button{padding:8px;font-weight:bold}#end{border-top:2px solid;padding:42px 0;display:grid;grid-template-columns:1fr 1fr;gap:5%}footer{border-top:2px solid;padding:20px 0 32px;flex-wrap:wrap}#end p{margin-top:10px}
 @media(max-width:780px){.hero,.viewer,#end{grid-template-columns:100%;gap:24px}.hero{padding:30px 0}header{height:62px}strong{font-size:21px}nav{gap:14px;font-size:10px}h1{font-size:clamp(82px,21vw,120px)}.art{max-width:520px;margin:auto;width:96%}.stats{grid-template-columns:1fr 1fr;row-gap:20px}.stats>div:nth-child(3){padding:0}.stats>div:nth-child(2){border:0}#strip span{display:none}#strip b{margin:0}.viewer{padding:22px;gap:12px}.screen{padding:14px}#cuts{padding:44px 0 28px}#end{gap:8px}.steps{font-size:14px}.mono{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation:none}}
+
+#compare{grid-column:1/-1;margin-bottom:32px}
+.viewer{row-gap:0;min-width:0}
+#compare .row{margin-bottom:14px}
+#compare .row small:last-child{color:#cac6bc;text-align:right}
+#stage{position:relative;background:#090909;aspect-ratio:1080/618;overflow:hidden}
+#stage img,#stage video{height:100%;width:100%;object-fit:contain;display:block}
+#stage [hidden],#compare[hidden]{display:none}
+#photos{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 16px}
+#photos button{position:relative;background:#383833;border:2px solid transparent;overflow:hidden}
+#photos img{width:100%;height:clamp(64px,10vw,116px);object-fit:cover;display:block}
+#photos span{position:absolute;bottom:0;left:0;background:#191915;color:white;font:12px monospace;padding:4px 7px}
+#photos [aria-pressed=true]{border-color:#ffbf2d}
+#photos [aria-pressed=true] span{background:#ffbf2d;color:#191915}
+#transport{display:flex;flex-wrap:wrap;gap:10px}
+#transport button{font:bold 14px monospace;min-height:45px;padding:10px 14px;border:1px solid #ddd8ca}
+#transport #playEdit{background:#ffbf2d;border-color:#ffbf2d;color:#191915}
+#tip{font-size:14px;color:#c9c5ba;margin:12px 0 0;max-width:none}
+.viewer:has(#compare:not([hidden])){grid-template-columns:46% 49%;column-gap:5%}
+#compare:not([hidden]){grid-row:1/3;grid-column:2;margin:0;align-self:start}
+#compare:not([hidden])~.screen{margin-top:20px;padding:14px}
+#compare:not([hidden])~.screen svg{max-height:132px}
+#compare:not([hidden])~.screen small{margin:5px 0}
+@media(max-width:780px){.viewer:has(#compare:not([hidden])){grid-template-columns:minmax(0,1fr)}
+#compare:not([hidden]){grid-column:1;grid-row:1;margin-bottom:24px}
+.viewer{row-gap:12px;padding:16px}#photos{gap:4px}#transport button{flex:auto;padding:8px;font-size:13px}
+#compare .row{gap:6px}#compare small{letter-spacing:.4px;font-size:10px}
+#compare:not([hidden])~.screen{margin-top:4px}}
+@media(prefers-reduced-motion:no-preference){#still{animation:fade .2s ease-out}@keyframes fade{from{opacity:.3}to{opacity:1}}}
+
+#incident{min-width:0;text-align:center}
+#incident video{background:black;width:min(100%,288px);max-height:54vh;aspect-ratio:9/16;object-fit:contain;display:block;margin:0 auto 14px}
+#incident .modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.modes button{border:1px solid #7e7869;padding:12px 0;font: bold 14px monospace}
+.modes [aria-pressed=true]{color:#161610;background:#ffbf2d;border-color:#ffbf2d}
+#incident small{margin:8px 0 12px}
+#envelope{width:100%;display:block;margin-top:10px;background:#10100f}
+.viewer.second>.screen{display:none}
+.viewer.second{align-items:center}
+.viewer.second #lesson{margin-bottom:15px}
+#hint{margin:0 auto;color:#e2e0d9;font-size:14px}
+@media(max-width:780px){.viewer.second{grid-template-columns:minmax(0,1fr)}.second #incident{grid-row:1;margin-bottom:14px}.second #incident video{max-height:43vh}}
+#proof{margin:22px 0 0;display:none}
+.second #proof{display:block}
+#proof small{color:#ccc8ba;margin-bottom:8px}
+#zoomNotice{display:block;cursor:zoom-in;width:100%;border:1px solid #605e54}
+#zoomNotice:hover{border-color:#ffc139}
+#proof img,#fullNotice img{display:block;width:100%}
+#proof figcaption{font-size:13px;margin:9px 0;color:#e2e0d9}
+#openProof{text-decoration:underline;color:#ffca45}
+#fullNotice{background:#191915;color:#fff;border:1px solid #78766c;width:min(96vw,1000px);padding:14px}
+#fullNotice::backdrop{background:#000d}
+#fullNotice button{color:#ffca45;padding:9px}
+#fullNotice div:last-child{overflow:auto}
+#fullNotice img{min-width:600px}
+.viewer.second>div:first-of-type{min-width:0}
+ 
+.viewer.third>.screen{display:none}
+.viewer.third>*{min-width:0}
+#foldPanel,#milestone{background:#101010;border:1px solid #585753;padding:14px;margin-top:15px;font-size:15px}
+#foldClip{display:block;width:100%;height:min(55vh,505px);background:black;margin:10px auto;object-fit:contain}
+#foldPanel a,#milestone button,#foldPanel button{color:#ffca51;text-decoration:underline;text-underline-offset:4px;font-size:14px;padding:6px 0}
+#foldPanel .row{flex-wrap:wrap;gap:6px}
+#milestone b{font:36px Cut;color:#ffca51}
+#milestone ol{padding:0;list-style:none;margin:10px 0;line-height:1.7}
+#milestone li:before{content:'✓  ';color:#8cdf96}
+#receipt{padding:0;background:#161616;color:white;width:min(93vw,480px);border:1px solid #888}
+#receipt::backdrop{background:#000c}
+#receipt .row{padding:10px}
+#receipt button{color:#ffca51;padding:8px}
+#receipt img{display:block;width:100%;max-height:75vh;object-fit:contain;background:white}
+#approvalBtn{display:flex;align-items:center;gap:12px;width:100%;border-top:1px dashed #777;margin-top:9px;text-align:left}
+#approvalBtn img{width:60px}
+#seal{display:inline-block;font:bold 14px monospace;letter-spacing:2px;border:2px solid;padding:5px;color:#8cdf96;transform:rotate(-4deg);margin:5px 0}
+@media(prefers-reduced-motion:no-preference){#seal{animation:press .3s ease-out}@keyframes press{from{opacity:0;transform:scale(1.45) rotate(-12deg)}}}
+@media(max-width:780px){#foldClip{height:42vh}.viewer.third{grid-template-columns:minmax(0,1fr)}#foldPanel{margin-top:0}}
+
+.viewer.fourth>.screen{display:none}
+.viewer.fourth>*{min-width:0}
+#bStats,#bPlay{font-size:14px;color:#fff9eb;background:#101010;border:1px solid #555;padding:12px;margin-top:14px}
+#bStats button,#bPlay button,#bPlay a,#bDialog button{color:#ffca51;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+#bStats .bline{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border-bottom:1px solid #444;text-decoration:none;color:#eee;line-height:1.25}
+.bline img{width:36px;height:52px;object-fit:cover}
+.bline i{display:block;background:#aaa;height:4px;margin-top:6px}
+#bStats .bline[aria-pressed=true]{color:#ffca51}
+.bline[aria-pressed=true] i{background:#ffbf2d}
+.bline b{font:24px Cut}
+#bStats strong{display:block;font:32px Cut;margin-top:5px}
+#bPlay video{display:block;margin:10px auto;width:100%;height:min(56vh,530px);object-fit:contain;background:black}
+#bPlay video[hidden]{display:none}
+#bPlay .row{flex-wrap:wrap;gap:6px}
+#bDialog{width:min(96vw,670px);padding:10px;background:#151515;color:white;border:1px solid #777}
+#bDialog::backdrop{background:#000c}
+#bDialog img{width:100%;display:block}
+#bGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font:12px monospace;text-align:center}
+#bGrid span{padding:5px 0;background:#ffbf2d;color:black}
+#bGrid span:nth-child(3n+2){background:#ff845f}
+#bGrid span:nth-child(3n){background:#faf5e9}
+#bGrid[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){#bGrid span{animation:appear4 .28s backwards ease-out}@keyframes appear4{from{opacity:0;transform:translateY(-6px)}}}
+@media(max-width:780px){#bPlay video{height:43vh}.viewer.fourth{grid-template-columns:minmax(0,1fr)}#bPlay{order:-1;margin:0 0 4px}#bGrid{font-size:11px}}
+
+.viewer.lastCut>.screen{display:none}
+.viewer.lastCut>*{min-width:0}
+#paySlip{background:#ffbf2d;color:#171715;padding:18px;margin:18px 0 0;position:relative;clip-path:polygon(0 0,100% 0,100% 95%,95% 100%,90% 95%,85% 100%,80% 95%,75% 100%,70% 95%,65% 100%,60% 95%,55% 100%,50% 95%,45% 100%,40% 95%,35% 100%,30% 95%,25% 100%,20% 95%,15% 100%,10% 95%,5% 100%,0 95%)}
+#paySlip b{font:clamp(66px,9vw,108px)/1.1 Cut;display:block}
+#paySlip div{border-top:1px dashed;padding:10px 0;font:14px/1.4 monospace}
+#payTabs{display:flex;gap:5px}
+#payTabs button{flex:1;background:#343430;color:#fff9eb;font-size:14px;padding:11px 0}
+#payTabs button[aria-pressed=true]{background:#ffbf2d;color:#171715}
+#payOpen{width:100%;display:block;background:transparent;color:#ffca51;text-decoration:underline;font-size:14px;padding:0}
+#payOpen img{display:block;width:100%;height:auto;max-height:47vh;object-fit:contain;background:#101010;margin:8px 0}
+#payBox{padding:10px;background:#121212;color:white;border:1px solid #666;width:min(96vw,680px)}
+#payBox::backdrop{background:#000c}
+#payBox button{color:#ffca51;padding:8px}
+#payBox img{width:100%;max-height:78vh;object-fit:contain}
+@media(max-width:780px){.viewer.lastCut{grid-template-columns:minmax(0,1fr)}#payDocs{margin-top:10px}}
+
+#end{grid-template-columns:40% 55%;align-items:center;scroll-margin-top:10px}
+#end h2{font-size:clamp(45px,6.3vw,95px);line-height:.99;margin:14px 0}
+#end p{font-size:clamp(16px,1.4vw,21px);max-width:38ch}
+#targets{background:#1c1c1a;color:#faf5e9;padding:clamp(15px,2.4vw,32px);min-width:0}
+#targets summary{cursor:pointer;list-style:none;padding:14px 0;font-size:15px}
+#targets summary::-webkit-details-marker{display:none}
+#targets summary>span{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#targets summary b{font:24px Cut;text-transform:uppercase}
+#targets summary b:before{content:'+ ';color:#ffc43e}
+#targets details[open] b:before{content:'− '}
+#targets details{border-bottom:1px dashed #696963}
+#targets summary i{display:block;height:10px;background:#474742;margin-top:6px}
+#targets summary i:before{content:'';display:block;background:var(--ink27);width:var(--pct27);height:100%;transform-origin:left}
+#targets details p{font-size:15px;margin:0 0 14px;color:#eee8da}
+#targets small{display:block;font-size:12px;line-height:1.6}
+#end .go27{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:15px}
+#replay27{background:#ffbf2d;color:#171715;padding:12px;font-weight:bold}
+#targets a{color:#ffca51;text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){#targets.run27 i:before{animation:fill27 .85s ease-out}@keyframes fill27{from{transform:scaleX(0)}}}
+@media(max-width:780px){#end{grid-template-columns:100%;gap:8px;padding:26px 0}#end h2{font-size:clamp(40px,11vw,65px)}#end h2 br{display:none}#targets summary b{font-size:21px}#targets summary{font-size:14px}#end .go27{font-size:14px}}
 </style>
 <header><strong>Yayan / 26</strong><nav><a href="#cuts">The edits</a><a href="#end">Next year ↗</a></nav></header>
 <main><section class=hero><div><div class=mono>Creator archive &nbsp; / &nbsp; Indonesia &nbsp; / &nbsp; 2026</div>
-<h1>The rough<span>cut.</span></h1><p>I cut videos on my phone. One went silent. Two passed 1,000 views each. And my earnings finally had a number I could point to.</p><a class=cta href="#cuts">Explore the five cuts</a></div>
+<h1>The rough<span>cut.</span></h1><p>I cut videos on my phone. One went silent. Three BurnJK Shorts each passed 1,000 views. And my earnings finally had a number I could point to.</p><a class=cta href="#cuts">Explore the five cuts</a></div>
 <div class=art>
 <svg viewBox="0 0 600 450" role="img" aria-label="A black VHS tape with a handwritten-style label for Yayan’s creator archive and a $2.16 earnings sticker">
 <defs>
@@ -38,22 +176,43 @@ h1{font-size:clamp(94px,10.5vw,154px);letter-spacing:-.038em;line-height:.82;mar
 <g fill="#bcbcb3" font-size="14" font-family="monospace"><text x="56" y="96">► PLAY</text><text x="467" y="96">T–120</text><text x="60" y="352">SP</text><text x="253" y="352">▲ INSERT</text></g>
 <path d="M100 339H208M406 339H515" stroke="#101010" stroke-width="15" stroke-dasharray="3 3"/></g>
 <g transform="translate(475 339) rotate(10)"><path id="star" fill="#ec5027" stroke="#191915" stroke-width="3"/><text text-anchor="middle" font-family="Cut" font-size="55" y="13">$2.16</text><text text-anchor="middle" font-family="monospace" font-weight="bold" font-size="12" y="35">EARNED</text></g></svg></div></section>
-<section aria-label="ContentRewards totals" class=stats><div><div class=big>14.8K</div><small>Views</small></div><div><div class=big>13</div><small>Campaigns</small></div><div><div class=big>21</div><small>Submissions</small></div><div><div class=big>$2.16</div><small>Lifetime earned</small></div></section>
+<section aria-label="ContentRewards totals" class=stats><div><div class=big>14.9K</div><small>Views</small></div><div><div class=big>13</div><small>Campaigns</small></div><div><div class=big>21</div><small>Submissions</small></div><div><div class=big>$2.16</div><small>Lifetime earned</small></div></section>
 <p class=note style="max-width:none">ContentRewards dashboard · January 1, 2027 · Lifetime snapshot, captured just after year-end.</p>
 <section id=cuts><div class=row><h2>Inside the edit</h2><span class=mono id=count></span></div><div id=strip role=group aria-label="Select a cut"></div>
-<div class=viewer><div aria-live=polite><small id=label class=accent></small><h3 id=title></h3><p id=story></p><div class=accent id=lesson></div></div><div class=screen><small id=mode></small><svg viewBox="0 0 380 164" id=viz role=img></svg><small id=caption></small><button id=toggle></button></div></div>
+<div class=viewer><section id=compare aria-label="Before and after">
+<div class=row><small class=accent id=state aria-live=polite>Before</small><small>Alight Motion / 18s</small></div>
+<div id=stage><img id=still alt=""><video controls playsinline preload=none id=movie hidden aria-label="After, Yayan’s finished edit with original sound" src="media/motion.mp4"></video></div>
+<div id=photos role=group aria-label="Four source photos"><button aria-label="Before photo 1, Black hair and a red scarf"><img alt="Black hair and a red scarf" src="media/scarf.webp"><span>01</span></button><button aria-label="Before photo 2, White hair and a crown"><img alt="White hair and a crown" src="media/crown.webp"><span>02</span></button><button aria-label="Before photo 3, Red and blue suit"><img alt="Red and blue suit" src="media/speech.webp"><span>03</span></button><button aria-label="Before photo 4, Green jacket and microphone"><img alt="Green jacket and microphone" src="media/suit.webp"><span>04</span></button></div>
+<div id=transport><button id=playEdit>▶ Play edit</button><button id=rewind hidden>Replay</button><button id=sound>Mute</button></div>
+<p id=tip>Pick a photo, then play the finished edit with sound.</p></section><div aria-live=polite><small id=label class=accent></small><h3 id=title></h3><p id=story></p><div class=accent id=lesson></div>
+<div id=paySlip hidden><small>Samsung Galaxy Foldable Phone</small><b id=cents5>+$2.16</b><div>Added to my balance<br>Withdrawal minimum · $10.00</div></div><div id=bStats hidden><small>YouTube Studio · Last 28 days</small><strong>≈ 4,900 views</strong><div id=bList><button class=bline data-url="https://youtube.com/shorts/pZrW9qldfIs" aria-pressed="false"><img alt="" src="media/sanity.jpg"><span>Fighting for His Sanity<i style="width:100.00%"></i></span><b>2.1K</b></button><button class=bline data-url="https://youtube.com/shorts/DI0e_-tvdh8" aria-pressed="false"><img alt="" src="media/bleep.jpg"><span>I Can Bleep It<i style="width:71.43%"></i></span><b>1.5K</b></button><button class=bline data-url="https://youtube.com/shorts/iv00Vm2jVl8" aria-pressed="false"><img alt="" src="media/interview.jpg"><span>The Psychopath<i style="width:61.90%"></i></span><b>1.3K</b></button></div>
+<button id=bProof>View YouTube Studio screenshot ↗</button><br>
+<button id=bExpand aria-expanded=false aria-controls=bGrid>Expand to nine posts +</button><div id=bGrid hidden></div></div><div id=milestone><small>Campaign threshold</small><div><b id=targetK>1,000</b> YouTube views</div>
+<ol id=trail><li>View threshold reached</li><li hidden>Analytics recorded</li><li hidden>Form and ID submitted</li><li hidden><span id=seal>APPROVED</span></li></ol>
+<button id=advance>Next step →</button>
+<button id=approvalBtn><img alt="" id=apic src="media/approval.png"><span>View approval email ↗<br>Rate · $2 per 1,000 views</span></button></div><figure id="proof"><small>YouTube Studio / Block notice</small>
+<button id="zoomNotice" aria-label="Enlarge the English version of the YouTube Studio notice"><img id="notice" src="media/notice.webp" alt="Video blocked globally. Claimed content found in He Wanted Pikachu… Then This Happened. ModoRips, Shorts."></button>
+<figcaption>English translation · <button id="openProof">Enlarge</button> · <a href="https://support.google.com/youtube/answer/15424877?hl=en" target="_blank" rel="noopener noreferrer">YouTube’s rule ↗</a></figcaption></figure></div><section id="incident" hidden aria-label="Modo Rips sound comparison">
+<small class="accent">Original edit / 00:48 – 01:02</small>
+<video id="mr" playsinline controls preload="none" aria-label="Creator reacts to a card reveal" poster="media/reaction.jpg" src="media/reaction.mp4"></video>
+<div class="modes"><button id="mix" aria-pressed="true">Original mix</button><button id="silence" aria-pressed="false">Muted</button></div>
+<svg id="envelope" viewBox="0 0 432 66" role="img" aria-label="Audio level over time"><g id="bars"></g><path stroke="#fff" stroke-width="2" d="M1 0V66" id="head"/></svg>
+<small id="readout" aria-live="polite"></small>
+<p id="hint">Press play and switch modes mid-reaction. Muted simulates removing all audio.</p>
+</section><section id=payDocs hidden><div id=payTabs><button aria-pressed=true>Dec 29 · Email</button><button aria-pressed=false>Jan 1 · Dashboard</button></div><button id=payOpen><img alt="Samsung campaign credit of $2.16 on December 29" src="media/credit.png"><img hidden alt="ContentRewards lifetime earnings of $2.16, 14.9K views, 13 campaigns and 21 submissions" src="media/balance.png">Enlarge screenshot ↗</button></section><section id=bPlay hidden><small id=bName class=accent></small><video hidden aria-label="Fighting for His Sanity" controls playsinline preload=none poster="media/sanity.jpg" src="media/sanity.mp4"></video><video hidden aria-label="I Can Bleep It" controls playsinline preload=none poster="media/bleep.jpg" src="media/bleep.mp4"></video><video hidden aria-label="The Psychopath" controls playsinline preload=none poster="media/interview.jpg" src="media/interview.mp4"></video><div class=row><button id=bPrev aria-label="Previous clip">←</button><a id=bLink target=_blank rel="noopener noreferrer">Watch on YouTube ↗</a><button id=bNext aria-label="Next clip">→</button></div></section><section id=foldPanel hidden><small class=accent>Original edit / 00:50</small><video controls playsinline preload=none id=foldClip aria-label="Samsung Galaxy Z Fold8 boxing edit" poster="media/fold.jpg" src="media/fold.mp4"></video><div class=row><button id=again>↻ Replay</button><a href="https://youtube.com/shorts/Fm6BYsu6AJA" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div></section><div class=screen><small id=mode></small><svg viewBox="0 0 380 164" id=viz role=img></svg><small id=caption></small><button id=toggle></button></div></div>
 <div class="row steps"><button id=back>← Previous</button><small>5 edits / 2026</small><button id=next>Next →</button></div></section>
-<section id=end><h2>Next take<br>2027</h2><div><p>I want to build a little tool I can use before I post. Pick a platform, check the brief, test the voice track, save the proof. If it catches one mistake before I upload, it’s worth keeping.</p><a href="https://dev.to/yanyayan04">Follow Yayan on DEV ↗</a></div></section>
-<footer>Yayan &nbsp; © 2027 <a href="https://github.com/yanyayan04">GitHub ↗</a><a href="#">Back to top ↑</a></footer></main>
-<script>
+<section id=end><div><small>Next take / 2027</small><h2>From $2.16 <br>to $100</h2><p>In 2026, I learned how to turn two seconds of motion into my first $2.16. In 2027, I want to see how far I can take it.</p></div>
+<div id=targets><small class=accent>ContentRewards · January 1, 2027</small><small>Lifetime totals · Tap a goal for details</small><details><summary><span><b>Earned</b><span>$2.16 / $100</span></span><i aria-hidden=true style="--pct27:2.16%;--ink27:#ffc13c"></i></summary><p>$97.84 to go. My first step is reaching the $10 withdrawal minimum.</p></details><details><summary><span><b>Views</b><span>14.9K / 100K</span></span><i aria-hidden=true style="--pct27:14.9%;--ink27:#fa784c"></i></summary><p>About 85,100 more views across my ContentRewards submissions.</p></details><details><summary><span><b>Submissions</b><span>21 / 100</span></span><i aria-hidden=true style="--pct27:21%;--ink27:#f8eed4"></i></summary><p>79 more submissions. One edit can turn into several posts, so I count each submission separately.</p></details><div class=go27><button id=replay27>↻ Replay My Journey</button><a href="https://dev.to/yanyayan04" target="_blank" rel="noopener noreferrer">Follow Me on DEV ↗</a></div></div></section>
+<footer>Yayan &nbsp; © 2027 <a href="https://github.com/yanyayan04">GitHub ↗</a><a href="#">Back to top ↑</a></footer></main><dialog id=payBox aria-label="Earnings evidence"><div class=row><small>ContentRewards</small><button id=payClose>Close ×</button></div><img id=payLarge alt=""></dialog><dialog id=bDialog aria-label="YouTube Studio analytics"><div class=row><small>BurnJK / YouTube</small><button id=bClose>Close ×</button></div><img alt="Last 28 days. Fighting for His Sanity 2.1K, I Can Bleep It 1.5K, The Psychopath 1.3K views." src="media/analytics.png"></dialog><dialog id=receipt aria-label="Approval email"><div class=row><small>ClippedIn / Email</small><button id=shut>Close ×</button></div><img id=larger alt="ClippedIn approved the Samsung Galaxy Foldable Phone Clipping Campaign post at $2 per 1,000 views."></dialog>
+<dialog id="fullNotice" aria-label="YouTube Studio notification"><div class="row"><small>English translation</small><button id="closeNotice">Close ×</button></div><div tabindex="0"><img alt="Enlarged YouTube Studio block notification"></div></dialog><script>
 const el=id=>document.getElementById(id);
 el('star').setAttribute('d','M'+Array.from({length:40},(_,i)=>[Math.cos(i*Math.PI/20),Math.sin(i*Math.PI/20)].map(n=>n*(i%2?76:90)).join(',')).join('L')+'Z');
 const cuts=[
-['Motion','Alight Motion','Two seconds','I was learning keyframes on my phone. The first photo needed a smooth entrance and a blur at the end. I kept moving the little diamond until the zoom felt right.','Easing lets the zoom slow down before it stops.','Zoom over two seconds',['Linear','Ease out'],['Try easing','Show linear motion']],
-['Mute','Modo Rips','The voice went too','A copyright warning hit my YouTube clip. I removed all the audio. The warning went away, and so did the original voice the brief required.','Next time, I’ll keep the voice on its own track.','Track diagram · silent illustration',['Both tracks removed','Proposed edit · voice preserved'],['Isolate the voice','Remove all audio']],
-['Proof','Samsung Galaxy Fold','After 1,000 views','My YouTube Short crossed the campaign threshold. I still had to record the analytics, find the submission ID and send the form. The clip was approved.','I now save proof while the numbers are open.','Samsung submission',['Views reached · form pending','Proof submitted · approved'],['Reveal the next steps','Show the threshold']],
-['Reach','BurnJK','Two clips crossed 1K','I posted three different edits on YouTube, TikTok and Instagram. That gave me nine posts to track. Two of the YouTube videos passed 1,000 views each.','I count edits and uploads separately.','3 edits × 3 platforms',['Three original edits','Nine posts · one per platform per edit'],['Expand to nine posts','Group by edit']],
-['Earned','ContentRewards','Two dollars and change','My dashboard showed 14.8K views. I kept looking at the smaller number beside it. $2.16 was the first amount I wanted to put in this archive.','My first two dollars took more than a good cut.','January 1, 2027 · lifetime',['Creator dashboard','Earnings shown on the dashboard'],['Flip to earnings','Flip to views']]
+['Motion','Alight Motion','Four stills, one edit','I was learning keyframes on my phone. I kept moving the little diamond until the zoom felt right. Here are four of the photos I used. Watch how the color shifts as each new face comes into focus.','Easing lets the zoom slow down before it stops.','Zoom study · 2s illustration',['Linear','Ease out'],['Try easing','Show linear motion']],
+['Mute','Modo Rips','The voice went too','I used Frank Sinatra’s “My Way” in a 63-second Modo Rips Short. YouTube blocks Shorts longer than one minute worldwide when they have an active Content ID claim. My edit got blocked.','I removed all the audio to clear the claim. I lost the creator’s voice too. Next time, I’ll keep the voice on its own track.','Track diagram · silent illustration',['Both tracks removed','Proposed edit · voice preserved'],['Isolate the voice','Remove all audio']],
+['Proof','Samsung Galaxy Fold','My first paid edit','I put the Galaxy Z Fold8 in a boxing ring. When my Short hit 1,000 views, I recorded the analytics and sent in the campaign form with my submission ID. Then ClippedIn approved it. For the first time, an edit I made on my phone earned me money.','I now save proof while the numbers are open.','Samsung submission',['Views reached · form pending','Proof submitted · approved'],['Reveal the next steps','Show the threshold']],
+['Reach','BurnJK','Three edits, nine chances','I cut three street interviews and posted each one on YouTube, TikTok and Instagram. When I opened YouTube Studio, all three Shorts had passed 1,000 views.','Nine uploads, three edits. These numbers are from YouTube alone.','3 edits × 3 platforms',['Three original edits','Nine posts · one per platform per edit'],['Expand to nine posts','Group by edit']],
+['Earned','ContentRewards / Dec 29, 2026','My first $2.16','I kept checking the view count on my Samsung Short. Then an email came in with a much smaller number. The campaign had added $2.16 to my balance.','The first number I cared about was 1,000. The one I remember is 2.16.','January 1, 2027 · lifetime',['Creator dashboard','Earnings shown on the dashboard'],['Flip to earnings','Flip to views']]
 ];
 let current=0,alt=false;
 function text(x,y,s,size=16,color='#f7f3e8'){return '<text x="'+x+'" y="'+y+'" fill="'+color+'" font-family="Body" font-size="'+size+'">'+s+'</text>'}
@@ -68,12 +227,121 @@ g=seq(2,j=>text(6,24+78*j,['Voice','Music'][j])+seq(75,i=>{let h=!j&&a?3+43*Math
 g=['1K YouTube views','Analytics recording','ID + campaign form','Approved'].map((s,i)=>text(10,29+i*38,(i===0||a?'[x]   ':'[ ]   ')+s,21,i===0||a?gold:'#99978f')).join('');
 }else if(current===3){
 g=seq(3,j=>text(0,37+54*j,'Cut 0'+(j+1))+seq(a?3:1,i=>'<rect x="'+(70+103*i)+'" y="'+(9+54*j)+'" rx="3" width="94" height="40" fill="'+[gold,red,'#eae2ce'][i]+'"/>'+text(86+i*103,35+54*j,a?['YouTube','TikTok','IG'][i]:'Master',15,'#131313')));
-}else g=text(12,105,a?'$2.16':'14.8K',98,gold)+text(15,145,a?'LIFETIME EARNED':'VIEWS',18);
+}else g=text(12,105,a?'$2.16':'14.9K',98,gold)+text(15,145,a?'LIFETIME EARNED':'VIEWS',18);
 el('viz').innerHTML=g;el('viz').setAttribute('aria-label',d[5]+' — '+d[6][a]);el('caption').textContent=d[6][a];el('toggle').textContent=d[7][a];
 }
-function select(i){current=(i+cuts.length)%cuts.length;alt=false;const d=cuts[current];['label','title','story','lesson','mode'].forEach((id,k)=>el(id).textContent=d[k+1]);el('count').textContent='CUT 0'+(current+1)+' / 05';Array.from(el('strip').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===current));draw()}
+
+const movie=el('movie'), still=el('still'), photos=Array.from(el('photos').children);
+let lastPhoto=0;
+function setStill(i){
+ lastPhoto=i; movie.pause();movie.hidden=true;still.hidden=false;
+ const im=photos[i].querySelector('img');still.src=im.src;still.alt=im.alt;
+ photos.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ el('state').textContent='Before / 0'+(i+1)+' of 04';
+ el('playEdit').textContent='▶ Play edit';el('rewind').hidden=true;
+ el('tip').textContent='Pick a photo, then play the finished edit'+(movie.muted?' muted.':' with sound.');
+}
+photos.forEach((b,i)=>b.onclick=()=>setStill(i));
+async function playEdit(){
+ still.hidden=true;movie.hidden=false;movie.currentTime=0;
+ photos.forEach(b=>b.setAttribute('aria-pressed','false'));
+ el('state').textContent='After / Final cut';
+ el('playEdit').textContent='Show before';el('rewind').hidden=false;
+ el('tip').textContent='Tap a thumbnail to return to the source photo.';
+ try{await movie.play()}catch(e){if(!movie.hidden)el('tip').textContent='Press play on the video, or open the HTML file in Chrome.'}
+}
+el('playEdit').onclick=()=>movie.hidden?playEdit():setStill(lastPhoto);
+el('rewind').onclick=playEdit;
+el('sound').onclick=()=>movie.muted=!movie.muted;
+movie.onvolumechange=()=>{el('sound').textContent=movie.muted?'Unmute':'Mute';if(movie.hidden)setStill(lastPhoto)};
+
+el('zoomNotice').onclick=el('openProof').onclick=()=>{el('mr').pause();el('fullNotice').querySelector('img').src=el('notice').src;el('fullNotice').showModal()};
+el('closeNotice').onclick=()=>el('fullNotice').close();
+const mr=el("mr"),heights=[19, 20, 19, 18, 18, 18, 16, 17, 17, 14, 13, 21, 15, 11, 19, 22, 19, 16, 22, 21, 19, 17, 21, 21, 21, 18, 19, 19, 18, 17, 17, 15, 13, 14, 16, 14, 16, 19, 15, 15, 16, 18, 18, 19, 21, 18, 20, 24, 21, 20, 18, 21, 20, 22, 22, 25, 29, 25, 25, 20, 28, 19, 28, 22, 28, 26, 25, 24, 28, 27, 22, 25, 27, 21, 18, 18, 24, 20, 22, 19, 20, 19, 19, 18, 18, 18, 16, 16, 20, 18, 19, 18, 17, 18, 21, 19, 19, 18, 20, 21, 20, 19, 20, 22, 20, 16, 22, 19];
+function renderMix(){
+ const muted=mr.muted||mr.volume===0;
+ el("mix").setAttribute("aria-pressed",!muted);
+ el("silence").setAttribute("aria-pressed",muted);
+ el("readout").textContent=muted?"Muted simulation / All sound off":"Original mix / Voice + music";
+ el("bars").innerHTML=muted?'<path d="M0 33H432" stroke="#ff7745" stroke-width="2"/>':heights.map((v,i)=>'<rect fill="#ffc139" x="'+i*4+'" y="'+(33-v)+'" width="2.6" height="'+2*v+'"/>').join('');
+}
+function moveHead(){el("head").setAttribute("transform","translate("+430*mr.currentTime/(mr.duration||14)+" 0)")}
+el('silence').onclick=()=>{mr.muted=true;renderMix()};
+el('mix').onclick=()=>{if(!mr.volume)mr.volume=1;mr.muted=false;renderMix()};
+mr.onvolumechange=renderMix;mr.ontimeupdate=moveHead;renderMix();
+
+const clip3=el('foldClip');
+el('again').onclick=()=>{clip3.currentTime=0;clip3.play()};
+el('approvalBtn').onclick=()=>{clip3.pause();el('larger').src=el('apic').src;el('receipt').showModal()};
+el('shut').onclick=()=>el('receipt').close();
+let progress3=0;
+el('advance').onclick=()=>{
+ progress3=(progress3+1)%4;
+ Array.from(el('trail').children).forEach((li,j)=>li.hidden=j>progress3);
+ el('advance').textContent=['Next step →','Show submission →','Reveal decision →','↻ Restart steps'][progress3];
+};
+
+const reels4=[...document.querySelectorAll('#bPlay video')], rows4=[...document.querySelectorAll('.bline')];
+let which4=0;
+function pick4(j){
+ which4=(j+3)%3;
+ reels4.forEach((v,k)=>{v.pause();v.hidden=k!==which4;rows4[k].setAttribute('aria-pressed',k===which4)});
+ const row=rows4[which4];
+ el('bName').textContent='0'+(which4+1)+' / '+row.querySelector('span').textContent+' · '+row.querySelector('b').textContent;
+ el('bLink').href=row.dataset.url;
+}
+rows4.forEach((r,k)=>r.onclick=()=>{pick4(k);el('bPlay').scrollIntoView({block:'nearest'});reels4[k].play().catch(()=>{})});
+el('bPrev').onclick=()=>pick4(which4-1);el('bNext').onclick=()=>pick4(which4+1);
+el('bProof').onclick=()=>{reels4[which4].pause();el('bDialog').showModal()};
+el('bClose').onclick=()=>el('bDialog').close();
+for(let j=0;j<9;j++){let tile=document.createElement('span');tile.textContent=['YouTube','TikTok','Instagram'][j%3]+' '+(1+Math.floor(j/3));tile.style.animationDelay=j*45+'ms';el('bGrid').append(tile)}
+el('bExpand').onclick=()=>{const grid=el('bGrid');grid.hidden=!grid.hidden;el('bExpand').setAttribute('aria-expanded',!grid.hidden);el('bExpand').textContent=grid.hidden?'Expand to nine posts +':'Hide nine posts −'};
+pick4(0);
+
+const docs5=[...document.querySelectorAll('#payOpen img')],tabs5=[...document.querySelectorAll('#payTabs button')];
+let step5=0,frame5;
+function show5(j){step5=j;docs5.forEach((v,k)=>{v.style.display=j===k?'block':'none';v.hidden=j!==k;tabs5[k].setAttribute('aria-pressed',j===k)})}
+tabs5.forEach((b,j)=>b.onclick=()=>show5(j));show5(0);
+el('payOpen').onclick=()=>{const im=docs5[step5];el('payLarge').src=im.src;el('payLarge').alt=im.alt;el('payBox').showModal()};
+el('payClose').onclick=()=>el('payBox').close();
+function select(i){
+ const last5=(i+cuts.length)%cuts.length===4;
+ document.querySelector('.viewer').classList.toggle('lastCut',last5);
+ el('payDocs').hidden=el('paySlip').hidden=!last5;
+ cancelAnimationFrame(frame5);
+ if(last5){
+ const start5=performance.now();
+ function count5(t){const f=Math.min(1,Math.max(0,(t-start5)/900));el('cents5').textContent='+$'+(2.16*(1-(1-f)**3)).toFixed(2);if(f<1)frame5=requestAnimationFrame(count5)}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)el('cents5').textContent='+$2.16';else frame5=requestAnimationFrame(count5)
+ }
+
+ const fourth=(i+cuts.length)%cuts.length===3;
+ document.querySelector('.viewer').classList.toggle('fourth',fourth);
+ el('bPlay').hidden=el('bStats').hidden=!fourth;
+ if(!fourth)reels4[which4].pause();
+
+ const third=(i+cuts.length)%cuts.length===2;
+ document.querySelector('.viewer').classList.toggle('third',third);
+ el('foldPanel').hidden=el('milestone').hidden=!third;
+ if(!third)clip3.pause();
+ else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const start=performance.now();
+ function tickK(now){const t=Math.min(1,Math.max(0,(now-start)/750));el('targetK').textContent=Math.floor(1000*t).toLocaleString('en-US');if(t<1)requestAnimationFrame(tickK)}
+ requestAnimationFrame(tickK)}
+
+ const active=(i+cuts.length)%cuts.length===1;
+ if(!active)mr.pause();
+ el('incident').hidden=!active;
+ document.querySelector('.viewer').classList.toggle('second',active);
+
+ const first=(i+cuts.length)%cuts.length===0;
+ movie.pause();el('compare').hidden=!first;if(first)setStill(lastPhoto);
+current=(i+cuts.length)%cuts.length;alt=false;const d=cuts[current];['label','title','story','lesson','mode'].forEach((id,k)=>el(id).textContent=d[k+1]);el('count').textContent='CUT 0'+(current+1)+' / 05';Array.from(el('strip').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===current));draw()}
 cuts.forEach((c,i)=>{let b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b><span>'+c[0]+'</span>';b.setAttribute('aria-label','Cut '+(i+1)+' '+c[0]);b.onclick=()=>select(i);el('strip').append(b)});
 el('next').onclick=()=>select(current+1);el('back').onclick=()=>select(current-1);el('toggle').onclick=()=>{alt=!alt;draw()};select(0);
+el('replay27').onclick=()=>{lastPhoto=0;select(0);el('strip').firstElementChild.focus({preventScroll:true});el('cuts').scrollIntoView({behavior:"instant"})};
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>{el('targets').classList.toggle('run27',entries[0].isIntersecting)}).observe(el('targets'));
+
 </script></html>
 
 <!--

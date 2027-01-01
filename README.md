@@ -1,19 +1,15 @@
 # The Rough Cut
 
-A personal 2026 video editing archive by [Yayan](https://dev.to/yanyayan04), built with AI assistance.
+[Explore Yayan’s 2026 creator archive](https://yanyayan04.github.io/the-rough-cut/) · [Yayan on DEV](https://dev.to/yanyayan04)
 
-Open index.html in a modern browser. No build step, login, analytics, remote scripts or API keys. The two profile links need an internet connection. [Watch the 36-second walkthrough](demo.mp4).
+Five interactive chapters trace my first phone edits, an audio mistake, a Samsung campaign approval, three BurnJK Shorts and my first $2.16 in earnings. The closing section tracks my 2027 goals against a January 1 snapshot.
 
-## Explore
+## Run locally
 
-Choose any numbered cut. Try switching from linear motion to easing, isolating a voice, revealing a campaign approval, expanding edits into posts and flipping the dashboard. Use Tab and Enter or Space for keyboard navigation. The two tape reels respect reduced motion.
+Serve the repository root with `python3 -m http.server 8000` and visit http://localhost:8000/. No build or API keys required. HTML, CSS and JavaScript live in index.html. The media directory holds web copies of the clips, stills and cropped evidence. Videos load on demand. The original prototype walkthrough is in demo.mp4.
 
-## About the data
+## Reading the numbers
 
-The four headline numbers are lifetime figures on my ContentRewards dashboard on January 1, 2027. They do not represent a calendar-year report or confirmed withdrawals. The five stories follow editorial themes. No individual clip is credited with earning the full amount. The motion and audio illustrations are conceptual, without original media.
+ContentRewards totals are lifetime figures captured January 1, 2027. The December 29 campaign credit is an account balance. Withdrawals start at $10. The YouTube Studio figures cover the last 28 days shown in the screenshot and are rounded. Goals are static snapshots.
 
-## Edit or test
-
-The cuts array in index.html contains each story and both labels for its interactive diagram. The draw function renders inline SVG. The stats section contains the dashboard snapshot. Change a value consistently across the label, stats, chapter text and diagram. To test, open at 320, 390, 768, 800 and 1280 CSS pixels, toggle each diagram twice, and check that Next on cut five takes you back to the beginning.
-
-Barlow Condensed and Space Grotesk are embedded under the SIL Open Font License. See the two LICENSE files.
+Built with AI assistance. Barlow Condensed and Space Grotesk are embedded under the SIL Open Font License. See the two font license files.
